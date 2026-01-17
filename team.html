@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link href="https://fonts.googleapis.com/css?family=Megrim|Nunito+Sans:400,900" rel="stylesheet" />
+  <link rel="icon" />
+
+  <title>{%NAME%} /// Fut Stats</title>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: inherit;
+    }
+
+    html {
+      font-size: 62.5%;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      padding: 5rem 5rem 10rem;
+      line-height: 1.7;
+      color: #e0e0e0;
+      min-height: 100vh;
+
+      background: linear-gradient(to bottom right, {
+        %PRIMARYCOLOR%
+      }
+
+      , {
+      %SECONDARYCOLOR%
+    });
+    }
+
+    h1 {
+      font-family: 'Megrim', sans-serif;
+      font-size: 6rem;
+      color: #ffffff;
+      transform: skewY(-5deg);
+      text-align: center;
+      position: relative;
+      word-spacing: 3px;
+    }
+
+    h1::before {
+      content: '';
+      display: block;
+      height: 65%;
+      width: 49%;
+      position: absolute;
+      top: 105%;
+      left: 50%;
+
+      background: linear-gradient(to bottom, {
+        %PRIMARYCOLOR%
+      }
+
+      , {
+      %SECONDARYCOLOR%
+    });
+    opacity: 0.5;
+    z-index: -1;
+    transform: skewY(370deg) translate(-50%, -50%);
+    }
+
+    .container {
+      width: 95rem;
+      margin: 0 auto;
+    }
+
+    .team {
+      width: 60rem;
+      margin: 9rem auto 0;
+      background: #1e1e1e;
+      color: #e0e0e0;
+      box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.6);
+      position: relative;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    .team__hero {
+      position: relative;
+      height: 25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team__hero::before {
+      content: '';
+      display: block;
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      background: linear-gradient(135deg, {
+        %PRIMARYCOLOR%
+      }
+
+      , {
+      %SECONDARYCOLOR%
+    });
+    opacity: 0.9;
+    z-index: 1;
+    }
+
+    .team__logo {
+      position: relative;
+      z-index: 10;
+      width: 18rem;
+      height: 18rem;
+      object-fit: contain;
+      filter: drop-shadow(0 2rem 4rem rgba(0, 0, 0, 0.8));
+    }
+
+    .team__back:link,
+    .team__back:visited {
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      z-index: 1000;
+      color: #e0e0e0;
+      background-color: #2a2a2a;
+      box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.6);
+      border-radius: 100rem;
+      padding: 0 2rem;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+    }
+
+    .team__back:hover,
+    .team__back:active {
+      background-color: {
+        %PRIMARYCOLOR%
+      }
+
+      ;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.8);
+    }
+
+    .team__name {
+      background: linear-gradient(to right, {
+        %PRIMARYCOLOR%
+      }
+
+      , {
+      %SECONDARYCOLOR%
+    });
+    padding: 2rem;
+    font-family: 'Megrim',
+    sans-serif;
+    font-size: 4rem;
+    color: #ffffff;
+    text-align: center;
+    word-spacing: 2px;
+    }
+
+    .team__league {
+      background: #2a2a2a;
+      padding: 1rem 2rem;
+      font-size: 1.8rem;
+      text-align: center;
+      color: #b0b0b0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .team__stats {
+      padding: 4rem 6rem;
+      background-color: #1b1b1b;
+    }
+
+    .team__stats-title {
+      font-size: 2.4rem;
+      color: #ffffff;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #333333;
+    }
+
+    .stat-item:last-child {
+      border-bottom: none;
+    }
+
+    .stat-label {
+      font-size: 1.8rem;
+      color: #e0e0e0;
+      font-weight: 600;
+      min-width: 12rem;
+    }
+
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      min-width: 5rem;
+      text-align: right;
+    }
+
+    .stat-bar {
+      flex: 1;
+      height: 1rem;
+      background-color: #333333;
+      border-radius: 5rem;
+      margin: 0 2rem;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+
+      background: linear-gradient(to right, {
+        %PRIMARYCOLOR%
+      }
+
+      , {
+      %SECONDARYCOLOR%
+    });
+    border-radius: 5rem;
+    transition: width 1s ease;
+    }
+
+    .team__description {
+      padding: 4rem 6rem;
+      font-size: 1.6rem;
+      line-height: 1.8;
+      text-align: center;
+      color: #b0b0b0;
+    }
+
+    .emoji-left {
+      font-size: 2rem;
+      margin-right: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>⚽ Fut Stats ⚽</h1>
+
+    <div class="team">
+      <a href="/" class="team__back">
+        <span class="emoji-left">👈</span>Back
+      </a>
+
+      <div class="team__hero">
+        <img src="/{%LOGO%}" alt="{%NAME%}" class="team__logo">
+      </div>
+
+      <h2 class="team__name">{%NAME%}</h2>
+      <div class="team__league">{%LEAGUE%}</div>
+
+      <div class="team__stats">
+        <h3 class="team__stats-title">Team Statistics</h3>
+
+        <div class="stat-item">
+          <span class="stat-label">Overall Rating</span>
+          <div class="stat-bar">
+            <div class="stat-bar-fill" style="width: {%RATING%}%"></div>
+          </div>
+          <span class="stat-value">{%RATING%}</span>
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-label">⚔️ Attack</span>
+          <div class="stat-bar">
+            <div class="stat-bar-fill" style="width: {%ATTACK%}%"></div>
+          </div>
+          <span class="stat-value">{%ATTACK%}</span>
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-label">🎯 Midfield</span>
+          <div class="stat-bar">
+            <div class="stat-bar-fill" style="width: {%MIDFIELD%}%"></div>
+          </div>
+          <span class="stat-value">{%MIDFIELD%}</span>
+        </div>
+
+        <div class="stat-item">
+          <span class="stat-label">🛡️ Defense</span>
+          <div class="stat-bar">
+            <div class="stat-bar-fill" style="width: {%DEFENSE%}%"></div>
+          </div>
+          <span class="stat-value">{%DEFENSE%}</span>
+        </div>
+      </div>
+
+      <div class="team__description">
+        One of the world's elite football clubs with a rich history and exceptional talent across all positions.
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

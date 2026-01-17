@@ -1,0 +1,63 @@
+[
+  {
+    "id": 0,
+    "name": "Barcelona",
+    "league": "La Liga",
+    "primaryColor": "#A50044",
+    "secondaryColor": "#004D98",
+    "logo": "barca.png",
+    "rating": 86,
+    "attack": 88,
+    "midfield": 85,
+    "defense": 84
+  },
+  {
+    "id": 1,
+    "name": "Arsenal",
+    "league": "Premier League",
+    "primaryColor": "#EF0107",
+    "secondaryColor": "#063672",
+    "logo": "arsenal.png",
+    "rating": 85,
+    "attack": 84,
+    "midfield": 86,
+    "defense": 83
+  },
+  {
+  "id": 2,
+  "name": "Paris Saint-Germain",
+  "league": "Ligue 1",
+  "primaryColor": "#004170",
+  "secondaryColor": "#DA291C",
+  "logo": "psg.png",
+  "rating": 86,
+  "attack": 89,
+  "midfield": 84,
+  "defense": 82
+},
+{
+  "id": 3,
+  "name": "Bayern Munich",
+  "league": "Bundesliga",
+  "primaryColor": "#DC052D",
+  "secondaryColor": "#0066B2",
+  "logo": "bayern.png",
+  "rating": 88,
+  "attack": 90,
+  "midfield": 87,
+  "defense": 85
+},
+{
+  "id": 4,
+  "name": "Napoli",
+  "league": "Serie A",
+  "primaryColor": "#1C2C5B",
+  "secondaryColor": "#00AEEF",
+  "logo": "napoli.png",
+  "rating": 85,
+  "attack": 86,
+  "midfield": 84,
+  "defense": 83
+}
+
+]
