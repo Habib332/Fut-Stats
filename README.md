@@ -1,0 +1,1 @@
+Here is a detailed description of this project. This is "Fut Stats" where I used node.js modules to gain better understanding of this topic. I learnt creating a web server, routing and using modules like URL, http and fs. And since I'm a football fan so I decided to go with this.
